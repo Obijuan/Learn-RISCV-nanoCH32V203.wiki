@@ -144,4 +144,71 @@ WRP: 0xFFFFFFFF
 
 Siiii!! Ya lo tenemos!!!!
 
+### Cargando el Blink
+
+En este enlace se muestran los ficheros compilados:
+
+https://github.com/wuxx/nanoCH32V203/tree/master/demo
+
+Ahí se encuentran los siguientes programas para probar:
+
+* blink_1000.bin
+* blink_250.bin
+* lcd_st7789.bin
+
+Los descargamos todos. Vamos cargar `blinck_1000.bin`:
+
+```
+obijuan@Hoth:~$ wchisp flash blink_1000.bin 
+18:15:17 [INFO] Chip: CH32V203C8T6[0x3119] (Code Flash: 64KiB)
+18:15:17 [INFO] Chip UID: cd-ab-15-fc-5b-bc-3d-64
+18:15:17 [INFO] BTVER(bootloader ver): 02.60
+18:15:17 [INFO] Code Flash protected: false
+18:15:17 [INFO] Current config registers: a55a3fc000ff00ffffffffff
+RDPR_USER: 0xC03F5AA5
+  [7:0] RDPR 0b10100101 (0xA5)
+    `- Unprotected
+  [16:16] IWDG_SW 0b1 (0x1)
+    `- IWDG enabled by the software, and disabled by hardware
+  [17:17] STOP_RST 0b1 (0x1)
+    `- Disable
+  [18:18] STANDBY_RST 0b1 (0x1)
+    `- Disable, entering standby-mode without RST
+  [23:22] SRAM_CODE_MODE 0b0 (0x0)
+    `- CODE-192KB + RAM-128KB / CODE-128KB + RAM-64KB depending on the chip
+DATA: 0xFF00FF00
+  [7:0] DATA0 0b0 (0x0)
+  [23:16] DATA1 0b0 (0x0)
+WRP: 0xFFFFFFFF
+  `- Unprotected
+18:15:17 [INFO] Read blink_1000.bin as Binary format
+18:15:17 [INFO] Firmware size: 8192
+18:15:17 [INFO] Erasing...
+18:15:17 [INFO] Erased 9 code flash sectors
+18:15:18 [INFO] Erase done
+18:15:18 [INFO] Writing to code flash...
+██████████████████████████████████████████████████████████████████████ 8192/819218:15:18 [INFO] Code flash 8192 bytes written
+18:15:19 [INFO] Verifying...
+██████████████████████████████████████████████████████████████████████ 8192/819218:15:20 [INFO] Verify OK
+18:15:20 [INFO] Now reset device and skip any communication errors
+18:15:20 [INFO] Device reset
+obijuan@Hoth:~$
+```
+
+Y efectivamente vemos cómo ahora el LED parpadea, pero más lento... a la frecuencia de 1Hz
+
+Repetimos con otro programa. Entramos en el modo bootloader y ejecutamos:
+
+```
+obijuan@Hoth:~$ wchisp flash lcd_st7789.bin
+[...]
+```
+
+uuueeeee Este ejemplo muestra el logo de RISC-V en la pantalla... Es ¡Espectacular!
+
+![](https://github.com/Obijuan/Learn-RISCV-nanoCH32V203/raw/main/wiki/nanoCH32V203-Display-RISC-V.jpg)  
+
+
+
+
 
