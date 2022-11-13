@@ -103,5 +103,45 @@ WRP: 0xFFFFFFFF
   `- Unprotected
 ```
 
+### Dando permisos al programador
+
+El fichero `.rules` se encuentra en este repositorio: 
+
+https://github.com/wuxx/CH32V203-makefile-example/blob/main/vendor/50-wch.rules
+
+Lo descargamos y ejecutamos estas instrucciones para su instalación:  
+
+```
+obijuan@Hoth:~$ sudo cp ./50-wch.rules   /etc/udev/rules.
+obijuan@Hoth:~$ sudo udevadm control --reload-rules
+```
+Ahora desconectamos la placa, la volvemos a conectar y comprobamos si funcion `wchisp info`:
+
+```
+obijuan@Hoth:~$ wchisp info
+18:04:34 [INFO] Chip: CH32V203C8T6[0x3119] (Code Flash: 64KiB)
+18:04:34 [INFO] Chip UID: cd-ab-15-fc-5b-bc-3d-64
+18:04:34 [INFO] BTVER(bootloader ver): 02.60
+18:04:34 [INFO] Code Flash protected: false
+18:04:34 [INFO] Current config registers: a55a3fc000ff00ffffffffff
+RDPR_USER: 0xC03F5AA5
+  [7:0] RDPR 0b10100101 (0xA5)
+    `- Unprotected
+  [16:16] IWDG_SW 0b1 (0x1)
+    `- IWDG enabled by the software, and disabled by hardware
+  [17:17] STOP_RST 0b1 (0x1)
+    `- Disable
+  [18:18] STANDBY_RST 0b1 (0x1)
+    `- Disable, entering standby-mode without RST
+  [23:22] SRAM_CODE_MODE 0b0 (0x0)
+    `- CODE-192KB + RAM-128KB / CODE-128KB + RAM-64KB depending on the chip
+DATA: 0xFF00FF00
+  [7:0] DATA0 0b0 (0x0)
+  [23:16] DATA1 0b0 (0x0)
+WRP: 0xFFFFFFFF
+  `- Unprotected
+```
+
+Siiii!! Ya lo tenemos!!!!
 
 
