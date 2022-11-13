@@ -20,4 +20,10 @@ Bus 001 Device 011: ID 4348:55e0 WinChipHead
 
 Al apretar Rst se sale de este modo y el dispositivo desaparece
 
+Leyendo la documentación que tienen en la wiki de github: https://github.com/wuxx/nanoCH32V203 voy a instalar las herramientas libres para su uso. Lo primero será el programador
+
+### Instalación del software de programación
+
+El programa está creado en **RUST** (Me gusta!!). Lo primero instalar las herramientas de rust. Esto lo dejé documentando en el [Log de aprendizaje de Rust](https://github.com/Obijuan/Rust-learn/wiki)  
+
 
