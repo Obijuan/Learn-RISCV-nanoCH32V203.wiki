@@ -46,4 +46,11 @@ Finished release [optimized] target(s) in 2m 02s
   Installing /home/obijuan/.cargo/bin/wchisp
    Installed package `wchisp v0.2.0 (https://github.com/ch32-rs/wchisp#b3143d6c)` (executable `wchisp`)
 ```
+El programador se llama `wchisp`. Para comprobar que está instalado, ejecutamos:
+
+```
+obijuan@Hoth:~$ wchisp --version
+wchisp 0.2.0
+```
+
 
