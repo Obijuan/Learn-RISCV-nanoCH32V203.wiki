@@ -26,4 +26,24 @@ Leyendo la documentación que tienen en la wiki de github: https://github.com/wu
 
 El programa está creado en **RUST** (Me gusta!!). Lo primero instalar las herramientas de rust. Esto lo dejé documentando en el [Log de aprendizaje de Rust](https://github.com/Obijuan/Rust-learn/wiki)  
 
+Una vez instalado, lo podemos comprobar executando este comando:
+
+```
+obijuan@Hoth:~$ rustc -V
+rustc 1.65.0 (897e37553 2022-11-02)
+```
+La versión instalada es la `1.65.0`  
+
+Para instalar el programador hay que ejecutar este comando:
+
+```
+obijuan@Hoth:~$ cargo install wchisp --git https://github.com/ch32-rs/wchisp
+Updating git repository `https://github.com/ch32-rs/wchisp`
+  Installing wchisp v0.2.0 (https://github.com/ch32-rs/wchisp#b3143d6c)
+    Updating crates.io index
+[...]
+Finished release [optimized] target(s) in 2m 02s
+  Installing /home/obijuan/.cargo/bin/wchisp
+   Installed package `wchisp v0.2.0 (https://github.com/ch32-rs/wchisp#b3143d6c)` (executable `wchisp`)
+```
 
