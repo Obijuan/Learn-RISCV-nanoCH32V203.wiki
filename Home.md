@@ -52,5 +52,56 @@ El programador se llama `wchisp`. Para comprobar que está instalado, ejecutamos
 obijuan@Hoth:~$ wchisp --version
 wchisp 0.2.0
 ```
+Para comprobar si la placa está conectada ejecutamos `wchisp info`
+
+```
+obijuan@Hoth:~$ wchisp info
+Error: No WCH ISP USB device found(4348:55e0 device not found at index #0)
+obijuan@Hoth:~$
+```
+
+Este mensaje nos sale si no tenemos conectada la placa o bien si NO ESTAMOS EN EL MODO BOOTLOADER
+
+Si ahora pasamos a Bootloader sale esto:
+
+```
+obijuan@Hoth:~$ wchisp info
+Error: Access denied (insufficient permissions)
+```
+
+Ahora nos indica que NO tenemos permisos de acceso, por lo que hay que ejecutarlo con `sudo`:
+
+```
+obijuan@Hoth:~$ sudo wchisp info
+sudo: wchisp: command not found
+```
+
+Sin embargo esto tampoco funciona porque en el path del root no encuentra wchisp. Por ello hay que indicar el path completo:
+
+```
+obijuan@Hoth:~$ sudo /home/obijuan/.cargo/bin/wchisp info
+17:54:38 [INFO] Chip: CH32V203C8T6[0x3119] (Code Flash: 64KiB)
+17:54:38 [INFO] Chip UID: cd-ab-15-fc-5b-bc-3d-64
+17:54:38 [INFO] BTVER(bootloader ver): 02.60
+17:54:38 [INFO] Code Flash protected: false
+17:54:38 [INFO] Current config registers: a55a3fc000ff00ffffffffff
+RDPR_USER: 0xC03F5AA5
+  [7:0] RDPR 0b10100101 (0xA5)
+    `- Unprotected
+  [16:16] IWDG_SW 0b1 (0x1)
+    `- IWDG enabled by the software, and disabled by hardware
+  [17:17] STOP_RST 0b1 (0x1)
+    `- Disable
+  [18:18] STANDBY_RST 0b1 (0x1)
+    `- Disable, entering standby-mode without RST
+  [23:22] SRAM_CODE_MODE 0b0 (0x0)
+    `- CODE-192KB + RAM-128KB / CODE-128KB + RAM-64KB depending on the chip
+DATA: 0xFF00FF00
+  [7:0] DATA0 0b0 (0x0)
+  [23:16] DATA1 0b0 (0x0)
+WRP: 0xFFFFFFFF
+  `- Unprotected
+```
+
 
 
