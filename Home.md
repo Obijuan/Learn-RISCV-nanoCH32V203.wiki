@@ -218,3 +218,31 @@ El roadmap es el siguiente:
 - [ ] Modificar el ejemplo para que sólo se ponga a parpadear el led  
 - [ ] Simplificar al máximo! --> Circuito que enciende led y termina 
 
+El ejemplo del blinky está en este repositorio: https://github.com/wuxx/nanoCH32V203/tree/master/doc/EVT/EXAM/GPIO/GPIO_Toggle/User
+
+### Instalación de las toolchain
+
+Se bajan desde aquí:
+
+https://github.com/xpack-dev-tools/riscv-none-embed-gcc-xpack/releases
+
+Para instalarlo he descomprimido el fichero .tgz en el directorio ~/Bin
+
+Para usarlo primero hay que meterlo en el PATH:
+
+```
+obijuan@Hoth:~$ export PATH=${PATH}:~/Bin/xpack-riscv-none-embed-gcc-10.2.0-1.2-linux-x64/xpack-riscv-none-embed-gcc-10.2.0-1.2/bin
+```
+
+Una vez en el Path, ahora ya podemos comprobar la versión de por ejemplo el GCC:
+
+```
+obijuan@Hoth:~$ riscv-none-embed-gcc --version
+riscv-none-embed-gcc (xPack GNU RISC-V Embedded GCC x86_64) 10.2.0
+Copyright (C) 2020 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+obijuan@Hoth:~$
+```
+
