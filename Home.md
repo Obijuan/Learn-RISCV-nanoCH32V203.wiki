@@ -212,9 +212,9 @@ uuueeeee Este ejemplo muestra el logo de RISC-V en la pantalla... Es ¡Espectacu
 
 El roadmap es el siguiente:
 
-- [ ] Instalar las herramientas del gcc para risc-v
-- [ ] Compilar el ejemplo de la pantalla
-- [ ] Cargar ejemplo compilado para comprobar si todo ok  
+- [x] Instalar las herramientas del gcc para risc-v
+- [x] Compilar el ejemplo de la pantalla
+- [x] Cargar ejemplo compilado para comprobar si todo ok  
 - [ ] Modificar el ejemplo para que sólo se ponga a parpadear el led  
 - [ ] Simplificar al máximo! --> Circuito que enciende led y termina 
 
@@ -324,5 +324,7 @@ obijuan@Hoth:~/Test/CH32V203-makefile-example$
 ```
 
 Listo!!! Se ha cargado el programa compilado!!
+
+Ahora he aumentado la pausa de 100ms a 1000ms... he recompilado y ¡¡Funciona!!
 
 
