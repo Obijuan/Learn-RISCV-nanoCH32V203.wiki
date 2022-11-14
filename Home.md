@@ -246,3 +246,83 @@ warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 obijuan@Hoth:~$
 ```
 
+### Compilando el ejemplo
+
+Clonamos el repositorio de los ejemplos:
+
+```
+obijuan@Hoth:~/Test$ git clone https://github.com/wuxx/CH32V203-makefile-example
+Cloning into 'CH32V203-makefile-example'...
+remote: Enumerating objects: 310, done.
+remote: Counting objects: 100% (310/310), done.
+remote: Compressing objects: 100% (151/151), done.
+remote: Total 310 (delta 148), reused 310 (delta 148), pack-reused 0
+Receiving objects: 100% (310/310), 742.71 KiB | 3.77 MiB/s, done.
+Resolving deltas: 100% (148/148), done.
+```
+
+Para compilar entramos en el directorio CH32V203-makefile-example
+
+```
+obijuan@Hoth:~/Test$ cd CH32V203-makefile-example
+obijuan@Hoth:~/Test/CH32V203-makefile-example$
+```
+
+y ejecutamos `make`:
+
+```
+obijuan@Hoth:~/Test/CH32V203-makefile-example$ make
+mkdir -p build/./app/
+riscv-none-embed-gcc -march=rv32imafc 
+[...]
+riscv-none-embed-objcopy -Oihex   build/app.elf ./build/app.hex
+riscv-none-embed-objcopy -Obinary build/app.elf ./build/app.bin
+sz ./build/app.bin
+make: sz: No such file or directory
+make: *** [Makefile:31: build/app.elf] Error 127
+```
+
+Sale un error, pero es porque el comando `sz` no está instalado (pero no tengo claro para qué es...). Sin embargo los ficheros ejecutables sí que están creados
+
+Ahora conectamos la placa, la ponemos en el modo de carga y ejecutamos el comando:
+
+```
+obijuan@Hoth:~/Test/CH32V203-makefile-example$ wchisp flash ./build/app.bin
+19:24:45 [INFO] Chip: CH32V203C8T6[0x3119] (Code Flash: 64KiB)
+19:24:45 [INFO] Chip UID: cd-ab-15-fc-5b-bc-3d-64
+19:24:45 [INFO] BTVER(bootloader ver): 02.60
+19:24:45 [INFO] Code Flash protected: false
+19:24:45 [INFO] Current config registers: a55a3fc000ff00ffffffffff
+RDPR_USER: 0xC03F5AA5
+  [7:0] RDPR 0b10100101 (0xA5)
+    `- Unprotected
+  [16:16] IWDG_SW 0b1 (0x1)
+    `- IWDG enabled by the software, and disabled by hardware
+  [17:17] STOP_RST 0b1 (0x1)
+    `- Disable
+  [18:18] STANDBY_RST 0b1 (0x1)
+    `- Disable, entering standby-mode without RST
+  [23:22] SRAM_CODE_MODE 0b0 (0x0)
+    `- CODE-192KB + RAM-128KB / CODE-128KB + RAM-64KB depending on the chip
+DATA: 0xFF00FF00
+  [7:0] DATA0 0b0 (0x0)
+  [23:16] DATA1 0b0 (0x0)
+WRP: 0xFFFFFFFF
+  `- Unprotected
+19:24:45 [INFO] Read ./build/app.bin as Binary format
+19:24:45 [INFO] Firmware size: 61440
+19:24:45 [INFO] Erasing...
+19:24:45 [INFO] Erased 61 code flash sectors
+19:24:46 [INFO] Erase done
+19:24:46 [INFO] Writing to code flash...
+████████████████████████████████████████████████████████████████████ 61440/6144019:24:46 [INFO] Code flash 61440 bytes written
+19:24:47 [INFO] Verifying...
+████████████████████████████████████████████████████████████████████ 61440/6144019:24:48 [INFO] Verify OK
+19:24:48 [INFO] Now reset device and skip any communication errors
+19:24:48 [INFO] Device reset
+obijuan@Hoth:~/Test/CH32V203-makefile-example$
+```
+
+Listo!!! Se ha cargado el programa compilado!!
+
+
