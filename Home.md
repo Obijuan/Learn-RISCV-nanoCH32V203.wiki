@@ -156,7 +156,7 @@ Ahí se encuentran los siguientes programas para probar:
 * blink_250.bin
 * lcd_st7789.bin
 
-Los descargamos todos. Vamos cargar `blinck_1000.bin`:
+Los descargamos todos. Vamos cargar `blink_1000.bin`:
 
 ```
 obijuan@Hoth:~$ wchisp flash blink_1000.bin 
@@ -208,7 +208,13 @@ uuueeeee Este ejemplo muestra el logo de RISC-V en la pantalla... Es ¡Espectacu
 
 ![](https://github.com/Obijuan/Learn-RISCV-nanoCH32V203/raw/main/wiki/nanoCH32V203-Display-RISC-V.jpg)  
 
+## Lunes, Nov-14-2022
 
+El roadmap es el siguiente:
 
-
+- [ ] Instalar las herramientas del gcc para risc-v
+- [ ] Compilar el ejemplo de la pantalla
+- [ ] Cargar ejemplo compilado para comprobar si todo ok  
+- [ ] Modificar el ejemplo para que sólo se ponga a parpadear el led  
+- [ ] Simplificar al máximo! --> Circuito que enciende led y termina 
 
